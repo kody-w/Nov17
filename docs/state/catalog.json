@@ -1,0 +1,47 @@
+{
+  "experiments": [
+    {
+      "content": "IiIiCkV4YW1wbGUgRXhwZXJpbWVudDogU3RyaW5nIE1hbmlwdWxhdGlvbiBQZXJmb3JtYW5jZQpEYXRlOiAyMDI1LTExLTE3CkF1dGhvcjogQ2xhdWRlIENvZGUKClRlc3QgZGlmZmVyZW50IGFwcHJvYWNoZXMgdG8gc3RyaW5nIGNvbmNhdGVuYXRpb24gaW4gUHl0aG9uLgoiIiIKZnJvbSB1dGlscy50aW1lciBpbXBvcnQgdGltZXIsIFRpbWVyCgoKQHRpbWVyCmRlZiBjb25jYXRlbmF0aW9uX3BsdXMobjogaW50KSAtPiBzdHI6CiAgICAiIiJVc2luZyArIG9wZXJhdG9yLiIiIgogICAgcmVzdWx0ID0gIiIKICAgIGZvciBpIGluIHJhbmdlKG4pOgogICAgICAgIHJlc3VsdCArPSBzdHIoaSkKICAgIHJldHVybiByZXN1bHQKCgpAdGltZXIKZGVmIGNvbmNhdGVuYXRpb25fam9pbihuOiBpbnQpIC0+IHN0cjoKICAgICIiIlVzaW5nIGpvaW4gbWV0aG9kLiIiIgogICAgcmV0dXJuICIiLmpvaW4oc3RyKGkpIGZvciBpIGluIHJhbmdlKG4pKQoKCkB0aW1lcgpkZWYgY29uY2F0ZW5hdGlvbl9saXN0KG46IGludCkgLT4gc3RyOgogICAgIiIiVXNpbmcgbGlzdCBhcHBlbmQgKyBqb2luLiIiIgogICAgcmVzdWx0ID0gW10KICAgIGZvciBpIGluIHJhbmdlKG4pOgogICAgICAgIHJlc3VsdC5hcHBlbmQoc3RyKGkpKQogICAgcmV0dXJuICIiLmpvaW4ocmVzdWx0KQoKCmRlZiBtYWluKCk6CiAgICAiIiJDb21wYXJlIGRpZmZlcmVudCBzdHJpbmcgY29uY2F0ZW5hdGlvbiBtZXRob2RzLiIiIgogICAgcHJpbnQoIvCflKwgU3RyaW5nIENvbmNhdGVuYXRpb24gUGVyZm9ybWFuY2UgVGVzdCIpCiAgICBwcmludCgiPSIgKiA1MCkKICAgIAogICAgbiA9IDEwMDAwCiAgICBwcmludChmIlxuQ29uY2F0ZW5hdGluZyB7bn0gbnVtYmVycyBhcyBzdHJpbmdzXG4iKQogICAgCiAgICAjIFRlc3QgZWFjaCBhcHByb2FjaAogICAgcjEgPSBjb25jYXRlbmF0aW9uX3BsdXMobikKICAgIHIyID0gY29uY2F0ZW5hdGlvbl9qb2luKG4pCiAgICByMyA9IGNvbmNhdGVuYXRpb25fbGlzdChuKQogICAgCiAgICAjIFZlcmlmeSBhbGwgcHJvZHVjZSBzYW1lIHJlc3VsdAogICAgYXNzZXJ0IHIxID09IHIyID09IHIzLCAiUmVzdWx0cyBkb24ndCBtYXRjaCEiCiAgICBwcmludChmIlxu4pyFIEFsbCBtZXRob2RzIHByb2R1Y2UgaWRlbnRpY2FsIG91dHB1dCAoe2xlbihyMSl9IGNoYXJzKSIpCiAgICAKICAgIHByaW50KCJcbvCfk4ogQ29uY2x1c2lvbjoiKQogICAgcHJpbnQoIiAgIGpvaW4oKSBhbmQgbGlzdCBtZXRob2RzIGFyZSBzaWduaWZpY2FudGx5IGZhc3RlciIpCiAgICBwcmludCgiICAgdGhhbiB1c2luZyArIG9wZXJhdG9yIGZvciBzdHJpbmcgY29uY2F0ZW5hdGlvbiIpCgoKaWYgX19uYW1lX18gPT0gIl9fbWFpbl9fIjoKICAgIG1haW4oKQo=",
+      "encoding": "base64",
+      "name": "2025-11-17_string_concat_perf.py",
+      "size": 1373,
+      "type": "file"
+    }
+  ],
+  "generated": "2026-08-28T02:32:51Z",
+  "schema": "nov17-catalog/1",
+  "templates": [
+    {
+      "name": "algorithm_test.py",
+      "size": 2770,
+      "type": "file"
+    },
+    {
+      "name": "api_client.py",
+      "size": 1908,
+      "type": "file"
+    },
+    {
+      "name": "data_analysis.py",
+      "size": 1881,
+      "type": "file"
+    }
+  ],
+  "utils": [
+    {
+      "name": "logger.py",
+      "size": 1604,
+      "type": "file"
+    },
+    {
+      "name": "quick_test.py",
+      "size": 692,
+      "type": "file"
+    },
+    {
+      "name": "timer.py",
+      "size": 1360,
+      "type": "file"
+    }
+  ]
+}

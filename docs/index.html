@@ -477,8 +477,18 @@
             event.target.classList.add('active');
         }
 
-        // GitHub API endpoints
-        const API_BASE = `https://api.github.com/repos/${GITHUB_USER}/${REPO_NAME}`;
+        // Article XXIV (Static Data Covenant, kody-w/RAR CONSTITUTION.md): the
+        // experiment/template/utility catalog is read from a CI-built static
+        // snapshot (scripts/build_catalog.py -> state/catalog.json), never
+        // from api.github.com in the browser. Fetched once and shared.
+        let catalogPromise = null;
+        function getCatalog() {
+            if (!catalogPromise) {
+                catalogPromise = fetch('state/catalog.json', { cache: 'no-store' })
+                    .then(r => { if (!r.ok) throw new Error(`catalog ${r.status}`); return r.json(); });
+            }
+            return catalogPromise;
+        }
 
         // Parse experiment filename to extract metadata
         function parseExperimentFile(filename) {
@@ -495,14 +505,12 @@
             return { date, title, filename };
         }
 
-        // Fetch file content and extract description from docstring
-        async function getFileDescription(path) {
+        // Extract description from a file's docstring, given its base64
+        // content (already present on the catalog entry — see getCatalog()).
+        function getFileDescription(base64Content) {
             try {
-                const response = await fetch(`${API_BASE}/contents/${path}`);
-                if (!response.ok) return null;
-
-                const data = await response.json();
-                const content = atob(data.content); // Decode base64
+                if (!base64Content) return null;
+                const content = atob(base64Content); // Decode base64
 
                 // Try to extract docstring (first """...""" or '''...''')
                 const docstringMatch = content.match(/^["']{3}([\s\S]*?)["']{3}/m);
@@ -555,10 +563,8 @@
             grid.innerHTML = '<div class="empty-state"><p>Loading experiments...</p></div>';
 
             try {
-                const response = await fetch(`${API_BASE}/contents/experiments`);
-                if (!response.ok) throw new Error('Failed to fetch experiments');
-
-                const files = await response.json();
+                const catalog = await getCatalog();
+                const files = catalog.experiments || [];
                 const pythonFiles = files.filter(file =>
                     file.type === 'file' && file.name.endsWith('.py')
                 );
@@ -578,7 +584,7 @@
                         const parsed = parseExperimentFile(file.name);
                         if (!parsed) return null;
 
-                        const description = await getFileDescription(`experiments/${file.name}`);
+                        const description = getFileDescription(file.content);
                         const tags = detectTags(file.name, description);
 
                         return {
@@ -672,10 +678,8 @@
             grid.innerHTML = '<div class="empty-state"><p>Loading templates...</p></div>';
 
             try {
-                const response = await fetch(`${API_BASE}/contents/templates`);
-                if (!response.ok) throw new Error('Failed to fetch templates');
-
-                const files = await response.json();
+                const catalog = await getCatalog();
+                const files = catalog.templates || [];
                 const pythonFiles = files.filter(file =>
                     file.type === 'file' && file.name.endsWith('.py')
                 );
@@ -765,10 +769,8 @@
             grid.innerHTML = '<div class="empty-state"><p>Loading utilities...</p></div>';
 
             try {
-                const response = await fetch(`${API_BASE}/contents/utils`);
-                if (!response.ok) throw new Error('Failed to fetch utilities');
-
-                const files = await response.json();
+                const catalog = await getCatalog();
+                const files = catalog.utils || [];
                 const pythonFiles = files.filter(file =>
                     file.type === 'file' &&
                     file.name.endsWith('.py') &&

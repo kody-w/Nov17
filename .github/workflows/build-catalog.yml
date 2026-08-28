@@ -1,0 +1,40 @@
+name: Build catalog snapshot
+
+# Article XXIV (the Static Data Covenant, kody-w/RAR CONSTITUTION.md): docs/index.html
+# reads a committed catalog of experiments/templates/utils, never api.github.com from
+# the browser. This keeps docs/state/catalog.json true whenever those directories change.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "experiments/**"
+      - "templates/**"
+      - "utils/**"
+      - "scripts/build_catalog.py"
+    paths-ignore:
+      - "docs/state/catalog.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-catalog
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build catalog snapshot
+        run: python3 scripts/build_catalog.py
+
+      - name: Commit only real changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/state/catalog.json
+          git diff --cached --quiet || { git commit -m "catalog: refresh snapshot [skip ci]"; git push; }
