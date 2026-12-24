@@ -12,8 +12,6 @@ on:
       - "templates/**"
       - "utils/**"
       - "scripts/build_catalog.py"
-    paths-ignore:
-      - "docs/state/catalog.json"
   workflow_dispatch:
 
 permissions:
